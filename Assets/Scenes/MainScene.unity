@@ -295,7 +295,7 @@ GameObject:
   - component: {fileID: 202784944}
   - component: {fileID: 202784943}
   - component: {fileID: 202784942}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -394,7 +394,7 @@ Transform:
   m_LocalScale: {x: 5, y: 1, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 867517743}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &219131228
 GameObject:
@@ -1170,6 +1170,102 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1458723220}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &722171845
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 722171847}
+  - component: {fileID: 722171846}
+  m_Layer: 0
+  m_Name: EnergyImpactManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &722171846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722171845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fded2df483fbb87459985bcb44071d71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnergyImpactManager
+  customParticleSystem: {fileID: 1458723219}
+  maxImpacts: 30
+  impactLifetime: 1.2
+  impactRadius: 1.5
+  showDebugImpacts: 1
+--- !u!4 &722171847
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722171845}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.18937, y: 0, z: 1.20831}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &742824852
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 742824854}
+  - component: {fileID: 742824853}
+  m_Layer: 0
+  m_Name: EnergyImpactRenderer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &742824853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742824852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4b7179a2b70b3c4facaf08c54370474, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnergyImpactRenderer
+  impactManager: {fileID: 722171846}
+  impactMaterial: {fileID: 2100000, guid: 9019fa8051a33ce418ec11adda780159, type: 2}
+  surfaceOffset: 0.015
+--- !u!4 &742824854
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742824852}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.18937, y: 0, z: 1.20831}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &867517742
 GameObject:
   m_ObjectHideFlags: 0
@@ -1199,7 +1295,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 202784945}
   - {fileID: 438353783}
   - {fileID: 221646143}
   - {fileID: 1220779447}
@@ -1792,6 +1887,11 @@ MonoBehaviour:
   minSpeed: 0.3
   maxSpeed: 1
   orbitStrength: 0.5
+  collisionMask:
+    serializedVersion: 2
+    m_Bits: 8
+  bounceStrength: 0.7
+  collisionRadius: 0.04
   minSize: 0.03
   maxSize: 0.08
   particleColor: {r: 0, g: 0.8, b: 1, a: 1}
@@ -2035,3 +2135,6 @@ SceneRoots:
   - {fileID: 867517743}
   - {fileID: 1658448411}
   - {fileID: 1458723220}
+  - {fileID: 202784945}
+  - {fileID: 722171847}
+  - {fileID: 742824854}

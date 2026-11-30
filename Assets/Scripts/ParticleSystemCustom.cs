@@ -1,4 +1,4 @@
-
+﻿
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -21,6 +21,11 @@ public class ParticleSystemCustom : MonoBehaviour
     public float maxSpeed = 1f;
     public float orbitStrength = 0.5f;
 
+    [Header("Collision")]
+    public LayerMask collisionMask;
+    public float bounceStrength = 0.7f;
+    public float collisionRadius = 0.04f;
+
     [Header("Appearance")]
     public float minSize = 0.03f;
     public float maxSize = 0.08f;
@@ -39,11 +44,11 @@ public class ParticleSystemCustom : MonoBehaviour
 
     private const int MAX_INSTANCES = 1023;
 
-    private Matrix4x4[] matrices =
-        new Matrix4x4[MAX_INSTANCES];
+    private Matrix4x4[] matrices = new Matrix4x4[MAX_INSTANCES];
+    private Vector4[] particleProperties = new Vector4[MAX_INSTANCES];
 
-    private Vector4[] particleProperties =
-        new Vector4[MAX_INSTANCES];
+    // Zdarzenie informujące o uderzeniu cząsteczki.
+    public event System.Action<Vector3, Vector3> OnParticleImpact;
 
     private void Start()
     {
@@ -85,6 +90,7 @@ public class ParticleSystemCustom : MonoBehaviour
                 continue;
             }
 
+            // Obliczanie ruchu orbitalnego.
             Vector3 radialDirection =
                 (particle.position - transform.position).normalized;
 
@@ -95,7 +101,46 @@ public class ParticleSystemCustom : MonoBehaviour
 
             particle.velocity += orbitForce * deltaTime;
 
-            particle.position += particle.velocity * deltaTime;
+            // Przewidywana droga cząsteczki.
+            Vector3 movement = particle.velocity * deltaTime;
+
+            float distance = movement.magnitude;
+
+            if (distance > 0.0001f)
+            {
+                Vector3 direction = movement / distance;
+
+                // Wykrywanie kolizji z powierzchnią.
+                if (Physics.SphereCast(
+                    particle.position,
+                    collisionRadius,
+                    direction,
+                    out RaycastHit hit,
+                    distance,
+                    collisionMask,
+                    QueryTriggerInteraction.Ignore))
+                {
+                    // Przesunięcie cząsteczki poza powierzchnię.
+                    particle.position =
+                        hit.point + hit.normal * (collisionRadius + 0.001f);
+
+                    // Odbicie cząsteczki.
+                    particle.velocity = Vector3.Reflect(
+                        particle.velocity,
+                        hit.normal
+                    ) * bounceStrength;
+
+                    // Powiadomienie innych systemów o kolizji.
+                    OnParticleImpact?.Invoke(
+                        hit.point,
+                        hit.normal
+                    );
+                }
+                else
+                {
+                    particle.position += movement;
+                }
+            }
 
             particles[i] = particle;
         }
@@ -105,7 +150,8 @@ public class ParticleSystemCustom : MonoBehaviour
     {
         spawnTimer += Time.deltaTime;
 
-        float spawnInterval = 1f / Mathf.Max(spawnRate, 0.01f);
+        float spawnInterval =
+            1f / Mathf.Max(spawnRate, 0.01f);
 
         while (spawnTimer >= spawnInterval &&
                particles.Count < maxParticles)
@@ -120,7 +166,7 @@ public class ParticleSystemCustom : MonoBehaviour
 
     private void CreateParticle()
     {
-        Vector3 randomDirection = Random.onUnitSphere;
+        Vector3 randomDirection = UnityEngine.Random.onUnitSphere;
 
         Vector3 spawnPosition =
             transform.position + randomDirection * spawnRadius;
@@ -129,14 +175,17 @@ public class ParticleSystemCustom : MonoBehaviour
             Vector3.Cross(Vector3.up, randomDirection).normalized;
 
         Vector3 outwardDirection =
-            randomDirection * Random.Range(0.1f, 0.5f);
+            randomDirection * UnityEngine.Random.Range(0.1f, 0.5f);
 
         Vector3 velocity =
-            tangentDirection * Random.Range(minSpeed, maxSpeed)
+            tangentDirection * UnityEngine.Random.Range(minSpeed, maxSpeed)
             + outwardDirection;
 
-        float lifetime = Random.Range(minLifetime, maxLifetime);
-        float size = Random.Range(minSize, maxSize);
+        float lifetime =
+            UnityEngine.Random.Range(minLifetime, maxLifetime);
+
+        float size =
+            UnityEngine.Random.Range(minSize, maxSize);
 
         ParticleData particle = new ParticleData(
             spawnPosition,
@@ -193,7 +242,8 @@ public class ParticleSystemCustom : MonoBehaviour
             return;
         }
 
-        Quaternion cameraRotation = renderCamera.transform.rotation;
+        Quaternion cameraRotation =
+            renderCamera.transform.rotation;
 
         int totalParticles = particles.Count;
 
@@ -209,7 +259,8 @@ public class ParticleSystemCustom : MonoBehaviour
             {
                 ParticleData particle = particles[start + i];
 
-                float normalizedAge = particle.GetNormalizedAge();
+                float normalizedAge =
+                    particle.GetNormalizedAge();
 
                 float currentSize =
                     particle.startSize *
