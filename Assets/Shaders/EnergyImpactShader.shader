@@ -86,7 +86,6 @@ Shader "Custom/EnergyImpactShader"
 
                 float2 p = input.uv - 0.5;
 
-                // Delikatnie nieregularny kształt plamki.
                 float distortion =
                     sin(p.x * 35.0 + p.y * 18.0) * 0.008 +
                     sin(p.y * 42.0 - p.x * 13.0) * 0.006;
@@ -94,18 +93,15 @@ Shader "Custom/EnergyImpactShader"
                 float distanceFromCenter =
                     length(p) + distortion;
 
-                // Jasny środek i miękkie krawędzie.
                 float spot = 1.0 - smoothstep(
                     _SpotSize,
                     _SpotSize + _Softness,
                     distanceFromCenter
                 );
 
-                // Krótki, mocny błysk na początku.
                 float flash =
                     exp(-age * 9.0);
 
-                // Poświata utrzymuje się nieco dłużej.
                 float glow =
                     exp(-age * 2.5);
 

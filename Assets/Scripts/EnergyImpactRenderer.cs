@@ -47,7 +47,6 @@ public class EnergyImpactRenderer : MonoBehaviour
 
             Vector3 normal = impact.normal.normalized;
 
-            // Ustawienie powierzchni zgodnie z normalną podłoża.
             Quaternion rotation = Quaternion.LookRotation(normal);
 
             Vector3 position =
@@ -61,8 +60,6 @@ public class EnergyImpactRenderer : MonoBehaviour
                 Vector3.one * diameter
             );
 
-            // Wartość 0 oznacza początek efektu,
-            // a 1 jego koniec.
             float normalizedAge =
                 impactManager.impactLifetime > 0f
                 ? impact.age / impactManager.impactLifetime
